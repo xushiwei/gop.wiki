@@ -3,7 +3,7 @@
 - ns.name 或 ns."elem-name" 对应 (NodeSet).XGo_Elem(name string) NodeSet
 - ns.* 对应 (NodeSet).XGo_Child() NodeSet
 - ns[index] 对应 (NodeSet).XGo_Index(index IndexType) NodeSet
-- ns.**.name 或 ns.**."elem-name" 或 ns.**.* 对应 (NodeSet).XGo_Any(name string) NodeSet
+- `ns.**.name` 或 `ns.**."elem-name"` 或 `ns.**.*` 对应 (NodeSet).XGo_Any(name string) NodeSet
 - ns.$name 或 ns.$"attr-name" 对应 (NodeSet).XGo_Attr__0(name string) ValueType 以及 (NodeSet).XGo_Attr__1(name string) (val ValueType, err error)
 - ns.method(args) 和普通的 XGo Method 一致
 - ns._method(args) 除了函数名为 XGo_method，其他和普通 Method 也一样

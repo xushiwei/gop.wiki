@@ -1,3 +1,5 @@
+考虑让 dql 支持部分常见但是和 dql 自身不太冲突的 CSS Selector 语法。例如，考虑 ns."div.foo" 等价于 ns.div@($class == "foo")，ns."div#foo" 等价于 ns.div@($id == "foo")。请给出相对完整的建议。
+
 <h3 class="text-text-100 mt-2 -mb-1 text-base font-bold">CSS 选择器语法速查</h3>
 <pre class="overflow-x-auto w-full px-2 mb-6">
 类型 | 语法示例 | 说明

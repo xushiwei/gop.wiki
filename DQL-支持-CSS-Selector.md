@@ -1,5 +1,5 @@
 <h3 class="text-text-100 mt-2 -mb-1 text-base font-bold">CSS 选择器语法速查</h3>
-<div class="overflow-x-auto w-full px-2 mb-6">
+<pre class="overflow-x-auto w-full px-2 mb-6">
 类型 | 语法示例 | 说明
 -- | -- | --
 标签选择器 | div | 匹配所有 <div> 元素
@@ -18,5 +18,4 @@ Class 选择器 | .btn | 匹配 class="btn" 的元素
 伪类 | :not(.disabled) | 排除某类元素
 多选 | h1, h2, h3 | 同时匹配多个
 组合 | div.card > .title | 组合使用
-
-</div>
+</pre>

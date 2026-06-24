@@ -14,8 +14,8 @@ class -embed *.spx SpriteImpl
 
 它表示：
 
-* 用户的 project classfile 文件名为 main.spx，该 class 自动聚合 spx.Game 类（相当于继承）。XGo 文件允许有全局代码，这些代码会被 XGo 编译器放到 MainEntry 的函数内，作为 project classfile 的入口函数。
-* 用户的 work classfile 文件名为 *.spx（除 main.spx 外），该 class 自动从 spx.SpriteImpl 类继承。全局代码被 XGo 编译器放到 Main 的函数内，作为 work classfile 的入口函数。其中 `-embed` 表示这些 work classfile 会被自动嵌入到 project classfile 中。
+* 用户的 project classfile 文件名为 `main.spx`，该 class 自动聚合 spx.Game 类（相当于继承）。XGo 文件允许有全局代码，这些代码会被 XGo 编译器放到 MainEntry 的函数内，作为 project classfile 的入口函数。
+* 用户的 work classfile 文件名为 `*.spx`（除 main.spx 外），该 class 自动从 spx.SpriteImpl 类继承。全局代码被 XGo 编译器放到 Main 的函数内，作为 work classfile 的入口函数。其中 `-embed` 表示这些 work classfile 会被自动嵌入到 project classfile 中。
 
 例如，假设有一个 ”飞机大战“ 游戏，它可能有如下这些代码文件：
 
@@ -109,8 +109,8 @@ class -prefix=Cmd_ *_cmd.gox Command
 
 它表示：
 
-* 用户的 project classfile 文件名为 *_app.gox，该 class 自动聚合 xcmd.App 类。全局代码被放到 MainEntry 的函数内，作为 project classfile 的入口函数。
-* 用户的 work classfile 文件名为 *_cmd.gox，该 class 自动从 xcmd.Command 类继承。全局代码被放到 Main 的函数内，作为 work classfile 的入口函数。其中 `-prefix=Cmd_` 表示这些 work classfile 的类名会被自动加 Cmd_ 前缀。例如 `run_cmd.gox` 这个 classfile 类名正常应该叫 `run`，现在编译器会将其类名取为 `Cmd_run` 而非 `run`。
+* 用户的 project classfile 文件名为 `*_app.gox`，该 class 自动聚合 xcmd.App 类。全局代码被放到 MainEntry 的函数内，作为 project classfile 的入口函数。
+* 用户的 work classfile 文件名为 `*_cmd.gox`，该 class 自动从 xcmd.Command 类继承。全局代码被放到 Main 的函数内，作为 work classfile 的入口函数。其中 `-prefix=Cmd_` 表示这些 work classfile 的类名会被自动加 Cmd_ 前缀。例如 `run_cmd.gox` 这个 classfile 类名正常应该叫 `run`，现在编译器会将其类名取为 `Cmd_run` 而非 `run`。
 
 而 xcmd.App 类的 Main 函数原型为：
 

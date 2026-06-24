@@ -2,9 +2,9 @@
 
 ### spx class framework：2D 游戏引擎
 
-gox.mod 文件内容如下：
+该 class framework 位于 github.com/goplus/spx，其中的 gox.mod 文件内容如下：
 
-```mod
+```go.mod
 xgo 1.7
 
 project main.spx Game github.com/goplus/spx/v2 math
@@ -71,4 +71,24 @@ type MyAircraft struct {
 }
 
 func (this *MyAircraft) Main() { ... }
+
+// 全局入口
+
+func main() { // 只是一个平庸入口，真正代码在 (*Game).Main 函数，它由 XGo 自动合成
+    new(Game).Main()
+}
 ```
+
+这些代码怎么串联的？关键是由该 class framework 提供的 XGot_Game_Main 函数，它是基于 XGo 的 [Template Recv Method](https://github.com/goplus/xgo/blob/main/doc/template-recv-method.md) 功能为 spx.Game 类实现的 Main 方法。其原型为：
+
+```go
+func XGot_Game_Main(game Gamer, sprites ...Sprite)
+```
+
+这个原型的意思是：project classfile 类型漫展 Gamer 接口，而所有 work classfile 都满足 Sprite 接口。XGo 编译器根据它的规格会自动合成出 (*Game).Main 函数，它的逻辑如下：
+
+* 创建所有的 work classfile 实例，也就是 new(Bullet), new(Enemy) 以及 new(MyAircraft)；
+* 如果 class 指定了 -embed 参数（对 spx 来说确实如此），初始化 project classfile（即 Game 类）中的 Bullet, Enemy, MyAircraft 变量；
+* 调用 XGot_Game_Main(this, bullet, enemy, myAircraft)。
+
+XGot_Game_Main 做了什么？这个就是游戏引擎内部的事情了，无非是为每一个 sprite 加载资源，调用其 Main 函数执行业务代码等等。

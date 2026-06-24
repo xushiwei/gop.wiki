@@ -119,3 +119,22 @@ func XGot_App_Main(app iAppProto, cmds ...iCommandProto)
 ```
 
 这个原型的意思是：project classfile 类型满足 iAppProto 接口，而所有 work classfile 都满足 iCommandProto 接口。
+
+### yap class framework：Web 开发
+
+该 class framework 位于 github.com/goplus/yap，其中的 gox.mod 文件内容如下：
+
+```go.mod
+xgo 1.7
+
+project *.yap AppV2 github.com/goplus/yap
+
+class *.yap Handler
+```
+
+而 yap.AppV2 类的 Main 函数原型为：
+
+```go
+func XGot_AppV2_Main(app AppType, handlers ...iHandlerProto)
+```
+

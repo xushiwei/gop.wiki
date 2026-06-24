@@ -85,7 +85,7 @@ func main() { // 只是一个平庸入口，真正代码在 (*Game).Main 函数�
 func XGot_Game_Main(game Gamer, sprites ...Sprite)
 ```
 
-这个原型的意思是：project classfile 类型漫展 Gamer 接口，而所有 work classfile 都满足 Sprite 接口。XGo 编译器根据它的规格会自动合成出 (*Game).Main 函数，它的逻辑如下：
+这个原型的意思是：project classfile 类型满足 Gamer 接口，而所有 work classfile 都满足 Sprite 接口。XGo 编译器根据它的规格会自动合成出 (*Game).Main 函数，它的逻辑如下：
 
 * 创建所有的 work classfile 实例，也就是 new(Bullet), new(Enemy) 以及 new(MyAircraft)；
 * 如果 class 指定了 -embed 参数（对 spx 来说确实如此），初始化 project classfile（即 Game 类）中的 Bullet, Enemy, MyAircraft 变量；
@@ -111,3 +111,11 @@ class -prefix=Cmd_ *_cmd.gox Command
 
 * 用户的 project classfile 文件名为 *_app.gox，该 class 自动聚合 xcmd.App 类。全局代码被放到 MainEntry 的函数内，作为 project classfile 的入口函数。
 * 用户的 work classfile 文件名为 *_cmd.gox，该 class 自动从 xcmd.Command 类继承。全局代码被放到 Main 的函数内，作为 work classfile 的入口函数。其中 `-prefix=Cmd_` 表示这些 work classfile 的类名会被自动加 Cmd_ 前缀。例如 `run_cmd.gox` 这个 classfile 类名正常应该叫 `run`，现在编译器会将其类名取为 `Cmd_run` 而非 `run`。
+
+而 xcmd.App 类的 Main 函数原型为：
+
+```go
+func XGot_App_Main(app iAppProto, cmds ...iCommandProto)
+```
+
+这个原型的意思是：project classfile 类型满足 iAppProto 接口，而所有 work classfile 都满足 iCommandProto 接口。

@@ -26,9 +26,9 @@ class -embed *.spx SpriteImpl
 
 转化为 Go 代码后的关键代码如下：
 
+```go
 // main.spx 相关
 
-```go
 type Game struct {
     spx.Game // 基类
     Bullet     *Bullet

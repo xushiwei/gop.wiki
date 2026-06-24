@@ -120,6 +120,32 @@ func XGot_App_Main(app iAppProto, cmds ...iCommandProto)
 
 这个原型的意思是：project classfile 类型满足 iAppProto 接口，而所有 work classfile 都满足 iCommandProto 接口。
 
+到此位置，和 spx 差别不大，但是我们看 iCommandProto 接口：
+
+```go
+type iCommandProto interface {
+    ...
+    Main(fname string)
+}
+```
+
+它的特殊之处在于它定义了 work classfile 的 Main 函数的原型（XGo 编译器会去理解这一点）。最后，`run_cmd.gox` 这个 classfile 生成的代码大体为：
+
+```go
+type Cmd_run struct {
+    xcmd.Command
+    *xcmd.App
+    ...
+}
+
+func (this *Cmd_run) Main(_xgo_arg0 string) {
+    this.Command.Main(_xgo_arg0) // 先调用积基类的 Main 函数
+    ...
+}
+```
+
+不止如此，XGo 编译器也允许我们定义 project classfile 的 MainEntry 规格，逻辑和 work classfile 的 Main 函数自定义类似。
+
 ### yap class framework：Web 开发
 
 该 class framework 位于 github.com/goplus/yap，其中的 gox.mod 文件内容如下：
@@ -138,3 +164,13 @@ class *.yap Handler
 func XGot_AppV2_Main(app AppType, handlers ...iHandlerProto)
 ```
 
+而 iHandlerProto 是这样的：
+
+```go
+type iHandlerProto interface {
+    ...
+    Main(ctx *Context)
+}
+```
+
+它和 cobra 类似，也自定义了 Main 函数的规格。
